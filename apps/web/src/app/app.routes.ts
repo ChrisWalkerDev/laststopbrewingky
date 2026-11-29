@@ -36,11 +36,6 @@ export const routes: Routes = [
           import('./features/about/about.routes').then((module) => module.aboutRoutes),
       },
       {
-        path: 'our-story',
-        redirectTo: 'about',
-        pathMatch: 'full',
-      },
-      {
         path: 'contact',
         loadChildren: () =>
           import('./features/contact/contact.routes').then((module) => module.contactRoutes),

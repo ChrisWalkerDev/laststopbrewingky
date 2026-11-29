@@ -17,8 +17,8 @@ The browser output directory was verified from the actual Angular 22 application
 build; it is not inferred from a generic Angular default. The root
 `wrangler.jsonc` points the Worker asset configuration at
 `apps/web/dist/web/browser` and enables single-page-application fallback
-handling. Workers Static Assets serves the repository's existing `_headers` and
-`_redirects` files.
+handling. Workers Static Assets applies the repository's `_headers`
+configuration.
 
 Workers Builds provides `WORKERS_CI_BRANCH` during builds. The build script uses
 it to select `production` for `main`; all other branches use `preview`.
@@ -109,7 +109,7 @@ Use Worker secrets for secret values.
 Before promoting a production release:
 
 - Inspect preview build logs and confirm the output directory contains
-  `index.html`, `_headers`, `_redirects`, `robots.txt`, and `app-config.json`.
+  `index.html`, `_headers`, `robots.txt`, and `app-config.json`.
   Production builds with `APP_SITE_URL` must also contain `sitemap.xml`.
 - Check CSP, referrer, permissions, content-type, frame, and CORS headers in real
   HTTP responses.

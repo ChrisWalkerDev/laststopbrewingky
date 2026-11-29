@@ -131,19 +131,6 @@ describe('App', () => {
       root.querySelectorAll<HTMLAnchorElement>('header a[href="/about"], footer a[href="/about"]'),
     );
     expect(aboutLinks.map((link) => link.textContent?.trim())).toEqual(['About Us', 'About Us']);
-    expect(root.querySelector('a[href="/our-story"]')).toBeNull();
-  });
-
-  it('redirects the legacy Our Story route to the canonical About Us route', async () => {
-    const fixture = TestBed.createComponent(App);
-    const router = TestBed.inject(Router);
-
-    await router.navigateByUrl('/our-story');
-    await fixture.whenStable();
-    fixture.detectChanges();
-
-    expect(router.url).toBe('/about');
-    expect((fixture.nativeElement as HTMLElement).querySelector('lsb-about-page')).not.toBeNull();
   });
 
   it('scrolls the complete lazy-route navigation sequence to the top', async () => {
