@@ -10,7 +10,7 @@ export const homeContent = {
     alt: 'Colorful artwork displayed inside Last Stop Brewing',
   },
   introduction:
-    "Discover Last Stop Brewing, Shelbyville, Kentucky\’s only microbrewery, where craft beer, small-batch brewing, and a welcoming taproom atmosphere come together. Whether you're a craft beer enthusiast or simply looking for a relaxed place to enjoy something different, Last Stop Brewing offers a local stop worth adding to your Shelbyville experience.",
+    "Discover Last Stop Brewing, Shelbyville, Kentucky’s only microbrewery, where craft beer, small-batch brewing, and a welcoming taproom atmosphere come together. Whether you're a craft beer enthusiast or simply looking for a relaxed place to enjoy something different, Last Stop Brewing offers a local stop worth adding to your Shelbyville experience.",
   beers: beerCatalogue,
   atmosphereImage: {
     src: '/images/home/food_20261128.webp',
