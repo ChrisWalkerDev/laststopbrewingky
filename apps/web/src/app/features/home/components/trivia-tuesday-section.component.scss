@@ -88,6 +88,15 @@
   border-bottom: 2px solid var(--color-brand-light);
 }
 
+.trivia-tuesday__presenter a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.trivia-tuesday__presenter a:hover {
+  text-decoration: underline;
+}
+
 .trivia-tuesday__quiz-card {
   position: relative;
   padding: clamp(var(--space-5), 4vw, var(--space-7));

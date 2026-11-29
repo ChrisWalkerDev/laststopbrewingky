@@ -16,7 +16,7 @@ describe('EventSpaceSection', () => {
     }).compileComponents();
   });
 
-  it('presents confirmed event space options without an implied venue image', async () => {
+  it('presents confirmed event space options with venue photography', async () => {
     const fixture = TestBed.createComponent(EventSpaceSection);
     await fixture.whenStable();
     const root = fixture.nativeElement as HTMLElement;
@@ -29,10 +29,11 @@ describe('EventSpaceSection', () => {
     expect(root.textContent).toContain('In-house Catering:');
     expect(root.textContent).toContain('Outside Catering:');
     expect(root.textContent).toContain('optional addition');
-    expect(root.querySelector('.event-space__photo-note')?.textContent?.trim()).toBe(
-      'Upstairs event space photography needed',
-    );
-    expect(root.querySelector('img')).toBeNull();
+    const image = root.querySelector<HTMLImageElement>('.event-space__visual img');
+
+    expect(image?.getAttribute('src')).toBe('/images/home/event-space-20261128.webp');
+    expect(image?.alt).toBe('Guests enjoying the upstairs event space at Last Stop Brewing');
+    expect(root.querySelector('.event-space__photo-note')).toBeNull();
   });
 
   it('navigates the enquiry call to action to the contact page', async () => {

@@ -29,5 +29,9 @@ export class LiveOriginalMusicSection {
     schedule: 'Every Saturday Night',
     closing:
       'Come along for an evening of original performances and the welcoming atmosphere of Last Stop Brewing.',
+    photo: {
+      src: '/images/home/music_20261128.webp',
+      alt: 'A musician beneath the neon Last Stop Brewing sign',
+    },
   };
 }

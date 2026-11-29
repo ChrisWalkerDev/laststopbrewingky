@@ -55,7 +55,16 @@ export const owners = [
 ] as const satisfies readonly TeamMember[];
 
 export const breweryTeam = [
-  { id: 'cessaine-lee', name: 'Cessaine Lee', role: 'General Manager' },
+  {
+    id: 'cessaine-lee',
+    name: 'Cessaine Lee',
+    role: 'General Manager',
+    portrait: {
+      src: '/images/about/cessaine-lee-20261128.webp',
+      alt: 'Cessaine Lee, general manager of Last Stop Brewing',
+      objectPosition: 'center',
+    },
+  },
   {
     id: 'hunter-freeman',
     name: 'Hunter Freeman',

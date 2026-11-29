@@ -20,9 +20,10 @@ describe('LiveOriginalMusicSection', () => {
     expect(text).toContain('Every Saturday Night');
     expect(text).toContain('Last Stop Brewing');
     expect(text).toContain('performing their own music');
-    expect(root.querySelector('.live-music__stage figcaption')?.textContent).toContain(
-      'Live performance photography coming soon',
-    );
+    const photo = root.querySelector<HTMLImageElement>('.live-music__photo');
+    expect(photo?.getAttribute('src')).toBe('/images/home/music_20261128.webp');
+    expect(photo?.getAttribute('alt')).toBe('A musician beneath the neon Last Stop Brewing sign');
+    expect(root.querySelector('.live-music__stage figcaption')).toBeNull();
     expect(root.querySelector('.live-music__details')).toBeNull();
   });
 });

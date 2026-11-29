@@ -58,7 +58,7 @@ describe('AboutPage', () => {
     expect(new Set(renderedNames).size).toBe(6);
   });
 
-  it('shows available team portraits and clearly labels missing portraits', async () => {
+  it('shows every team portrait with descriptive alternative text', async () => {
     const fixture = TestBed.createComponent(AboutPage);
     await fixture.whenStable();
     const root = fixture.nativeElement as HTMLElement;
@@ -73,6 +73,9 @@ describe('AboutPage', () => {
     );
     const erinPortrait = root.querySelector<HTMLImageElement>(
       '.owners-section lsb-team-member-card:nth-child(4) img',
+    );
+    const managerPortrait = root.querySelector<HTMLImageElement>(
+      '.brewery-team-section lsb-team-member-card:nth-child(1) img',
     );
     const brewerPortrait = root.querySelector<HTMLImageElement>(
       '.brewery-team-section lsb-team-member-card:nth-child(2) img',
@@ -91,9 +94,13 @@ describe('AboutPage', () => {
     );
     expect(erinPortrait?.getAttribute('src')).toBe('/images/about/erin-pippin.webp');
     expect(erinPortrait?.getAttribute('alt')).toBe('Erin Pippin, co-owner of Last Stop Brewing');
+    expect(managerPortrait?.getAttribute('src')).toBe('/images/about/cessaine-lee-20261128.webp');
+    expect(managerPortrait?.getAttribute('alt')).toBe(
+      'Cessaine Lee, general manager of Last Stop Brewing',
+    );
     expect(brewerPortrait?.getAttribute('src')).toBe('/images/about/hunter-freeman-20261124.webp');
     expect(brewerPortrait?.getAttribute('alt')).toBe('Hunter Freeman, brewer at Last Stop Brewing');
-    expect(root.querySelectorAll('.team-member__placeholder')).toHaveLength(1);
-    expect(root.textContent?.match(/Portrait coming soon/g)).toHaveLength(1);
+    expect(root.querySelectorAll('.team-member__placeholder')).toHaveLength(0);
+    expect(root.textContent).not.toContain('Portrait coming soon');
   });
 });

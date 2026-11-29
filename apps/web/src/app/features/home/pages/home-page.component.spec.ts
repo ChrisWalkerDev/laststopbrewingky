@@ -22,6 +22,17 @@ describe('HomePage', () => {
     expect(foodMenuButton?.getAttribute('href')).toBe('/menu');
   });
 
+  it('displays the portrait food image with matching intrinsic dimensions', async () => {
+    const fixture = TestBed.createComponent(HomePage);
+    await fixture.whenStable();
+    const root = fixture.nativeElement as HTMLElement;
+    const image = root.querySelector<HTMLImageElement>('.split-image img');
+
+    expect(image?.getAttribute('src')).toBe('/images/home/food_20261128.webp');
+    expect(image?.getAttribute('width')).toBe('1650');
+    expect(image?.getAttribute('height')).toBe('2043');
+  });
+
   it('includes the event space section after the menu and beer sections', async () => {
     const fixture = TestBed.createComponent(HomePage);
     await fixture.whenStable();
@@ -61,6 +72,12 @@ describe('HomePage', () => {
     expect(trivia?.textContent).toContain('7:00 PM – 9:00 PM');
     expect(trivia?.textContent).toContain('Presented by');
     expect(trivia?.textContent).toContain('Salvato Music and Entertainment');
+    const presenterLink = trivia?.querySelector<HTMLAnchorElement>('.trivia-tuesday__presenter a');
+    expect(presenterLink?.getAttribute('href')).toBe(
+      'https://www.facebook.com/p/Salvato-Music-and-Entertainment-100089698987782/',
+    );
+    expect(presenterLink?.getAttribute('target')).toBe('_blank');
+    expect(presenterLink?.getAttribute('rel')).toContain('noopener');
     expect(trivia?.textContent).toContain('Last Stop Brewing');
   });
 
