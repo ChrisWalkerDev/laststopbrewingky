@@ -3,8 +3,7 @@ import { beerCatalogue } from '../../beers';
 export const homeContent = {
   heroEyebrow: 'Shelbyville, Kentucky Craft Beer',
   heroTitle: 'Make your Last Stop a memorable one.',
-  heroDescription:
-    '',
+  heroDescription: '',
   heroImage: {
     src: '/images/home/atmosphere-20261124.webp',
     alt: 'Colorful artwork displayed inside Last Stop Brewing',

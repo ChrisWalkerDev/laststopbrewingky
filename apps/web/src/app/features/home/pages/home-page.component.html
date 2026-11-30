@@ -11,7 +11,9 @@
   <div class="page-shell hero-content">
     <p class="eyebrow">{{ content.heroEyebrow }}</p>
     <h1>{{ content.heroTitle }}</h1>
-    <p class="hero-lede">{{ content.heroDescription }}</p>
+    @if (content.heroDescription) {
+      <p class="hero-lede">{{ content.heroDescription }}</p>
+    }
     <div class="button-row">
       <a class="button" routerLink="/beers">Explore the beers</a>
       <a class="button button--light" routerLink="/menu">View the food menu</a>
