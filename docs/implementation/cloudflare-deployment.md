@@ -17,8 +17,10 @@ The browser output directory was verified from the actual Angular 22 application
 build; it is not inferred from a generic Angular default. The root
 `wrangler.jsonc` points the Worker asset configuration at
 `apps/web/dist/web/browser` and enables single-page-application fallback
-handling. Workers Static Assets applies the repository's `_headers`
-configuration.
+handling. It disables the generated `workers.dev` production hostname and
+versioned preview URLs; the custom domain and routes configured in Cloudflare
+remain the Worker's public entry points. Workers Static Assets applies the
+repository's `_headers` configuration.
 
 Workers Builds provides `WORKERS_CI_BRANCH` during builds. The build script uses
 it to select `production` for `main`; all other branches use `preview`.

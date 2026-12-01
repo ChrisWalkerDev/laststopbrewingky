@@ -1,6 +1,8 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "laststopbrewingky",
+  "workers_dev": false,
+  "preview_urls": false,
   "compatibility_date": "2026-11-25",
   "assets": {
     "directory": "apps/web/dist/web/browser",

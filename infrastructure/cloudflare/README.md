@@ -18,8 +18,10 @@ configuration, the CSP and security headers, and the SPA fallback. Verify the
 headers against a preview deployment before production enforcement.
 
 The root `wrangler.jsonc` identifies the Angular browser output as Worker static
-assets and configures single-page-application fallback behavior. For the first
-production build, configure the public values documented in
+assets, configures single-page-application fallback behavior, and disables the
+generated `workers.dev` and versioned preview URLs. Existing custom domains and
+routes remain managed as Cloudflare entry points. For the first production
+build, configure the public values documented in
 `docs/implementation/cloudflare-deployment.md`; production intentionally fails
 when the real contact endpoint has not been configured.
 
