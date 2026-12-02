@@ -15,6 +15,19 @@ export interface BeerSummary {
 
 export const beerCatalogue: readonly BeerSummary[] = [
   {
+    slug: 'wheatyboy',
+    name: 'Wheaty Boy',
+    style: 'American Pale Wheat',
+    status: 'NEW BEER - Limited Time',
+    abv: '5.9%',
+    ibu: '20',
+    image: {
+      src: '/images/beer/wheatyboy-20261201.webp',
+      alt: 'A glass of Wheaty Boy American Pale Wheat',
+      objectPosition: 'center',
+    },
+  },
+  {
     slug: 'slightbuzz',
     name: 'Slightbuzz',
     style: 'Light Lager',
