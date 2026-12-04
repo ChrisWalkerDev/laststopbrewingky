@@ -39,7 +39,7 @@
       title="Beer with a place at the table."
       description="Meet the first featured beer in our growing lineup."
     />
-    <div class="beer-grid">
+    <div #beerCarousel class="beer-grid" role="region" aria-label="Featured beers" tabindex="0">
       @for (beer of content.beers; track beer.slug) {
         <article class="beer-card">
           <div class="beer-art">
@@ -55,6 +55,28 @@
             } @else {
               <span aria-hidden="true">{{ $index + 1 }}</span>
             }
+            <div class="beer-carousel-controls" aria-label="Featured beer controls">
+              @if ($index > 0) {
+                <button
+                  class="beer-carousel-control--previous"
+                  type="button"
+                  (click)="showPreviousBeer()"
+                  aria-label="Show previous beer"
+                >
+                  <span aria-hidden="true">←</span>
+                </button>
+              }
+              @if ($index < content.beers.length - 1) {
+                <button
+                  class="beer-carousel-control--next"
+                  type="button"
+                  (click)="showNextBeer()"
+                  aria-label="Show next beer"
+                >
+                  <span aria-hidden="true">→</span>
+                </button>
+              }
+            </div>
           </div>
           <div class="beer-card__copy">
             <p class="eyebrow">{{ beer.style }}</p>

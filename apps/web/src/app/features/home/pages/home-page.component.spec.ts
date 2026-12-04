@@ -48,6 +48,37 @@ describe('HomePage', () => {
     expect(stats[2]?.textContent).toContain('10');
   });
 
+  it('provides controls to move through the horizontal beer carousel', async () => {
+    const fixture = TestBed.createComponent(HomePage);
+    await fixture.whenStable();
+    const root = fixture.nativeElement as HTMLElement;
+    const carousel = root.querySelector<HTMLElement>('.beer-grid');
+    const slides = Array.from(root.querySelectorAll<HTMLElement>('.beer-card'));
+    const firstSlide = carousel?.firstElementChild as HTMLElement | null;
+    const next = firstSlide?.querySelector<HTMLButtonElement>('[aria-label="Show next beer"]');
+    const scrollBy = vi.fn();
+
+    expect(carousel).not.toBeNull();
+    expect(firstSlide).not.toBeNull();
+    expect(slides).toHaveLength(3);
+    Object.defineProperty(firstSlide, 'offsetWidth', { value: 1000 });
+    carousel!.scrollBy = scrollBy;
+
+    expect(slides[0]?.querySelector('[aria-label="Show previous beer"]')).toBeNull();
+    expect(slides[0]?.querySelector('[aria-label="Show next beer"]')).not.toBeNull();
+    expect(slides[1]?.querySelector('[aria-label="Show previous beer"]')).not.toBeNull();
+    expect(slides[1]?.querySelector('[aria-label="Show next beer"]')).not.toBeNull();
+    expect(slides[2]?.querySelector('[aria-label="Show previous beer"]')).not.toBeNull();
+    expect(slides[2]?.querySelector('[aria-label="Show next beer"]')).toBeNull();
+    expect(firstSlide?.querySelector('.beer-carousel-controls')).toBe(
+      firstSlide?.querySelector('.beer-art .beer-carousel-controls'),
+    );
+
+    next?.click();
+
+    expect(scrollBy).toHaveBeenNthCalledWith(1, { left: 1000, behavior: 'smooth' });
+  });
+
   it('includes the event space section after the menu and beer sections', async () => {
     const fixture = TestBed.createComponent(HomePage);
     await fixture.whenStable();
