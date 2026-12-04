@@ -150,6 +150,31 @@ h1 {
   color: var(--color-brand-light);
 }
 
+.beer-stats {
+  display: flex;
+  gap: var(--space-6);
+  margin: var(--space-5) 0 0;
+}
+
+.beer-stats div {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.beer-stats dt {
+  color: var(--color-text-inverse-muted);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.beer-stats dd {
+  margin: 0;
+  color: var(--color-brand-light);
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
 .beer-status {
   display: inline-block;
   margin-top: var(--space-5);

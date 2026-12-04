@@ -28,6 +28,19 @@ export const beerCatalogue: readonly BeerSummary[] = [
     },
   },
   {
+    slug: 'dunkelbrewski',
+    name: 'Dunkel Brewski',
+    style: 'Lager - Munich Dunkel',
+    status: 'Returning Beer - Limited Time',
+    abv: '5.8%',
+    ibu: '20',
+    image: {
+      src: '/images/beer/dunkel-20261203.webp',
+      alt: 'A glass of Dunkel Brewski Munich Dunkel Lager',
+      objectPosition: 'center',
+    },
+  },
+  {
     slug: 'slightbuzz',
     name: 'Slightbuzz',
     style: 'Light Lager',

@@ -33,6 +33,21 @@ describe('HomePage', () => {
     expect(image?.getAttribute('height')).toBe('2043');
   });
 
+  it('displays ABV and IBU for each featured beer that provides them', async () => {
+    const fixture = TestBed.createComponent(HomePage);
+    await fixture.whenStable();
+    const root = fixture.nativeElement as HTMLElement;
+    const stats = root.querySelectorAll<HTMLElement>('.beer-stats');
+
+    expect(stats).toHaveLength(3);
+    expect(stats[0]?.textContent).toContain('ABV');
+    expect(stats[0]?.textContent).toContain('5.9%');
+    expect(stats[0]?.textContent).toContain('IBU');
+    expect(stats[0]?.textContent).toContain('20');
+    expect(stats[2]?.textContent).toContain('4.3%');
+    expect(stats[2]?.textContent).toContain('10');
+  });
+
   it('includes the event space section after the menu and beer sections', async () => {
     const fixture = TestBed.createComponent(HomePage);
     await fixture.whenStable();

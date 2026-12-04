@@ -62,6 +62,22 @@
             @if (beer.description) {
               <p>{{ beer.description }}</p>
             }
+            @if (beer.abv || beer.ibu) {
+              <dl class="beer-stats" aria-label="Beer details">
+                @if (beer.abv) {
+                  <div>
+                    <dt>ABV</dt>
+                    <dd>{{ beer.abv }}</dd>
+                  </div>
+                }
+                @if (beer.ibu) {
+                  <div>
+                    <dt>IBU</dt>
+                    <dd>{{ beer.ibu }}</dd>
+                  </div>
+                }
+              </dl>
+            }
             <span class="beer-status">{{ beer.status }}</span>
           </div>
         </article>
