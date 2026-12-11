@@ -144,13 +144,13 @@ export const foodSections: readonly MenuSection[] = [
     items: [
       {
         name: 'Fried or Grilled Chicken Sandwich',
-        price: '$12.99',
-        description: 'Crispy or grilled chicken on a toasted bun.',
+        price: '$13.99',
+        description: 'Crispy or grilled chicken on a toasted bun. Comes with a side.',
       },
       {
         name: 'Fried Bologna',
         price: '$11.99',
-        description: 'Crispy fried bologna on a toasted bun.',
+        description: 'Crispy fried bologna on a toasted bun. Comes with a side.',
       },
     ],
   },
