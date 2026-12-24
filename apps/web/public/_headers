@@ -1,5 +1,5 @@
 /*
-  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; frame-src https://business.untappd.com; form-action 'self'; script-src 'self' https://static.cloudflareinsights.com 'sha256-83nJIgoOMMwzQ/6lrWT5P8h7RDYWynNQVfInJNfky/s='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; frame-src https://business.untappd.com; form-action 'self'; script-src 'self' https://static.cloudflareinsights.com 'sha256-83nJIgoOMMwzQ/6lrWT5P8h7RDYWynNQVfInJNfky/s=' 'sha256-noz+xrcs/CQIQZgsdKdjuwWCh7qzhQdqT9DzF+orjNs='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; upgrade-insecure-requests
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   Referrer-Policy: strict-origin-when-cross-origin
   X-Content-Type-Options: nosniff
