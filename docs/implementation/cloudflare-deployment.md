@@ -17,7 +17,9 @@ The browser output directory was verified from the actual Angular 22 application
 build; it is not inferred from a generic Angular default. The root
 `wrangler.jsonc` points the Worker asset configuration at
 `apps/web/dist/web/browser` and enables single-page-application fallback
-handling. It disables the generated `workers.dev` production hostname and
+handling. A small Worker fetches those assets and adds a fresh CSP nonce to HTML
+responses so Cloudflare Bot Fight Mode JavaScript Detections can execute without
+allowing arbitrary inline scripts. It disables the generated `workers.dev` production hostname and
 versioned preview URLs; the custom domain and routes configured in Cloudflare
 remain the Worker's public entry points. Workers Static Assets applies the
 repository's `_headers` configuration.

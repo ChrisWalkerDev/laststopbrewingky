@@ -4,8 +4,11 @@
   "workers_dev": false,
   "preview_urls": false,
   "compatibility_date": "2026-11-25",
+  "main": "apps/web/worker/index.ts",
   "assets": {
     "directory": "apps/web/dist/web/browser",
     "not_found_handling": "single-page-application",
+    "binding": "ASSETS",
+    "run_worker_first": true,
   },
 }

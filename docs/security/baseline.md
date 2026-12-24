@@ -14,6 +14,9 @@ authorizes or validates for the server.
 - Centralized, non-sensitive HTTP errors.
 - CSP with no inline scripts, same-origin scripts and connections,
   `base-uri 'self'`, `object-src 'none'`, and `frame-ancestors 'none'`.
+- A fresh per-response CSP nonce is added to HTML by the web Worker so
+  Cloudflare Bot Fight Mode JavaScript Detections can execute without enabling
+  arbitrary inline scripts.
 - `nosniff`, frame, referrer, permissions, and fingerprinted asset cache headers.
 - Exact-origin, non-credentialed Worker CORS. Preflight does not reflect arbitrary
   origins. CORS is not authorization.
