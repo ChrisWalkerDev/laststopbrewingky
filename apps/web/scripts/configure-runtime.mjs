@@ -78,11 +78,21 @@ ${routes.map((route) => `  <url><loc>${new URL(route, canonicalSiteUrl).toString
 if (environment === 'production' && contactUrl) {
   const headersFile = new URL('../dist/web/browser/_headers', import.meta.url);
   const headers = await readFile(headersFile, 'utf8');
+  const connectSrcPattern = /\bconnect-src\s+([^;]*);/;
+  const connectSrc = headers.match(connectSrcPattern);
+  if (!connectSrc) {
+    throw new Error('Unable to find the connect-src directive in the asset CSP.');
+  }
+
+  const sources = connectSrc[1].split(/\s+/);
+  const updatedSources = sources.includes(contactUrl.origin)
+    ? sources
+    : [...sources, contactUrl.origin];
   const updatedHeaders = headers.replace(
-    "connect-src 'self';",
-    `connect-src 'self' ${contactUrl.origin};`,
+    connectSrcPattern,
+    `connect-src ${updatedSources.join(' ')};`,
   );
-  if (updatedHeaders === headers) {
+  if (updatedHeaders === headers && !sources.includes(contactUrl.origin)) {
     throw new Error('Unable to add the configured contact API origin to the asset CSP.');
   }
   await writeFile(headersFile, updatedHeaders, 'utf8');
