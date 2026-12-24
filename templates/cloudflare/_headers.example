@@ -22,11 +22,8 @@
 # - Do not add preload casually; it has long-lived operational consequences.
 # - 'unsafe-inline' in style-src is a compatibility compromise some Angular/UI
 #   setups need. Test whether it can be removed or replaced with hashes/nonces.
-# - script-src 'self' may need adjustment for SSR, inline bootstrap code, or
-#   analytics. Cloudflare Web Analytics requires
-#   https://static.cloudflareinsights.com in script-src and
-#   https://cloudflareinsights.com in connect-src. Prefer verified hashes/nonces
-#   over 'unsafe-inline' for bootstrap code.
+# - script-src 'self' may need adjustment for SSR or inline bootstrap code.
+#   Prefer verified hashes/nonces over 'unsafe-inline'.
 # - CSP is application-specific. Test in report-only mode first where practical,
 #   inspect violations, then enforce. Do not blindly deploy this policy.
 # - X-Frame-Options is retained for compatibility; frame-ancestors is the modern
