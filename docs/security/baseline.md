@@ -12,7 +12,8 @@ authorizes or validates for the server.
 - Sanitized Angular templates; no bypass APIs or unsafe DOM HTML.
 - Runtime validation of public browser configuration before bootstrap.
 - Centralized, non-sensitive HTTP errors.
-- CSP with no inline scripts, a same-origin `connect-src`, `base-uri 'self'`,
+- CSP with no general inline-script allowance, a hash-pinned Cloudflare Web
+  Analytics bootstrap, exact Cloudflare analytics origins, `base-uri 'self'`,
   `object-src 'none'`, and `frame-ancestors 'none'`.
 - `nosniff`, frame, referrer, permissions, and fingerprinted asset cache headers.
 - Exact-origin, non-credentialed Worker CORS. Preflight does not reflect arbitrary
@@ -33,8 +34,11 @@ authorizes or validates for the server.
   production hostname, preventing accidental indexing under guessed URLs.
 
 The web asset CSP currently permits inline styles because Angular Material and
-dynamic component styling may emit them. It does not permit inline scripts. Test
-any future style/CSP tightening in a preview before removal.
+dynamic component styling may emit them. Inline scripts are not generally
+permitted; only the current hash-pinned Cloudflare Web Analytics bootstrap is
+allowed. If Cloudflare changes that bootstrap, update the hash after verifying
+the new script in a preview. Test any future style/CSP tightening in a preview
+before removal.
 
 ## Authentication and CSRF
 
